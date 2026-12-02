@@ -1,10 +1,11 @@
-package controller;
+package controller.customer;
 
 import DB.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -18,6 +19,7 @@ public class CustomerFormController {
 
 
     public TableView tblCustomers;
+    @FXML
     private TextField txtSalary;
     @FXML
     private TableColumn colAddress;
@@ -51,6 +53,20 @@ public class CustomerFormController {
     @FXML
     void btnAddOnAction(ActionEvent event) {
 
+        boolean isCustomerAdd = new CustomerController().addCustomer(
+                new Customer(
+                        txtId.getText(),
+                        txtName.getText(),
+                        txtAddress.getText(),
+                        Double.parseDouble(txtSalary.getText())
+                )
+        );
+        if(isCustomerAdd){
+            new Alert(Alert.AlertType.INFORMATION,"customer added").show();
+        }
+        else {
+            new Alert(Alert.AlertType.ERROR,"customer not added").show();
+        }
     }
 
     @FXML
@@ -73,29 +89,12 @@ public class CustomerFormController {
         colAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
         colSalary.setCellValueFactory(new PropertyValueFactory<>("salary"));
 
-        ArrayList<Customer> customerArrayList = new ArrayList<>();
+
         ObservableList<Customer> customerObservableList = FXCollections.observableArrayList();
 
 
-        try {
-            Connection connection = DBConnection.getInstance().getConnection();
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery("SELECT*FROM customer");
-            while(resultSet.next()){
-                Customer customer = new Customer(
-                        resultSet.getString(1),
-                        resultSet.getString(2),
-                        resultSet.getString(3),
-                        resultSet.getDouble(4)
-                );
-                customerArrayList.add(customer);
-            }
-
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        customerArrayList.forEach(customer -> {
+        //CustomerController customerController = new CustomerController();
+        new CustomerController().getAll().forEach(customer -> {
             customerObservableList.add(customer);
         });
         tblCustomers.setItems(customerObservableList);

@@ -1,4 +1,4 @@
-package controller.register;
+package controller;
 
 import DB.DBConnection;
 import javafx.event.ActionEvent;
