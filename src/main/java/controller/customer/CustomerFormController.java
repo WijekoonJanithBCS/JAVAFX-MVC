@@ -11,6 +11,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.Customer;
+import service.BoFactory;
+import service.custom.CustomerBo;
+import service.custom.Impl.CustomerBoImpl;
+import util.BoType;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -45,6 +49,8 @@ public class CustomerFormController {
     @FXML
     private TextField txtName;
 
+    CustomerBo customerBo = BoFactory.getInstance().getBoType(BoType.CUSTOMER);
+
     @FXML
     void bnSearchOnAction(ActionEvent event) {
 
@@ -53,7 +59,7 @@ public class CustomerFormController {
     @FXML
     void btnAddOnAction(ActionEvent event) {
 
-        boolean isCustomerAdd = new CustomerController().addCustomer(
+        boolean isCustomerAdd = customerBo.addCustomer(
                 new Customer(
                         txtId.getText(),
                         txtName.getText(),
@@ -93,11 +99,11 @@ public class CustomerFormController {
         ObservableList<Customer> customerObservableList = FXCollections.observableArrayList();
 
 
-        //CustomerController customerController = new CustomerController();
+        /*//CustomerController customerController = new CustomerController();
         new CustomerController().getAll().forEach(customer -> {
             customerObservableList.add(customer);
         });
-        tblCustomers.setItems(customerObservableList);
+        tblCustomers.setItems(customerObservableList);*/
     }
 
 }

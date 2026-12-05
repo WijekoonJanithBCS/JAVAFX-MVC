@@ -174,7 +174,7 @@ public class OrderFormController implements Initializable {
         colUnitprice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
         setDateAndTime();
-        loadCustomerIds();
+        //loadCustomerIds();
         loadItemCodes();
 
 
@@ -202,13 +202,13 @@ public class OrderFormController implements Initializable {
     }
 
     private void searchCustomerData(String newValue) {
-        Customer customer = new CustomerController().searchCustomer(newValue);
+        /*Customer customer = new CustomerController().searchCustomer(newValue);
         //System.out.println(customer);
         setCustomerName.setText(customer.getName());
-        setAddress.setText(customer.getAddress());
+        setAddress.setText(customer.getAddress());*/
     }
 
-    private void loadCustomerIds(){
+    /*private void loadCustomerIds(){
         CustomerController customerController = new CustomerController();
         ObservableList<String> customerIds = FXCollections.observableArrayList();
         List<Customer> all = customerController.getAll();
@@ -216,7 +216,7 @@ public class OrderFormController implements Initializable {
             customerIds.add(customer.getId());
         });
         cmbCustomerId.setItems(customerIds);
-    }
+    }*/
 
     public void btnCommitOnAction(ActionEvent actionEvent) throws SQLException {
 

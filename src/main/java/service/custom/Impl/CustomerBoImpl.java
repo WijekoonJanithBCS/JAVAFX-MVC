@@ -1,13 +1,14 @@
-package controller.customer;
+package service.custom.Impl;
 
 import DB.DBConnection;
 import model.Customer;
+import service.custom.CustomerBo;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CustomerController implements CustomerService{
+public class CustomerBoImpl implements CustomerBo {
     @Override
     public boolean addCustomer(Customer customer) {
         String SQL="INSERT INTO customer VALUES(?,?,?,?)";
