@@ -1,7 +1,7 @@
 package controller.order;
 
 import DB.DBConnection;
-import controller.customer.CustomerController;
+//import controller.customer.CustomerController;
 import controller.item.ItemController;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;

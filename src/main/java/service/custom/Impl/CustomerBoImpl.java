@@ -2,27 +2,20 @@ package service.custom.Impl;
 
 import DB.DBConnection;
 import model.Customer;
+import repository.DaoFactory;
+import repository.custom.CustomerDao;
 import service.custom.CustomerBo;
+import util.DaoType;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CustomerBoImpl implements CustomerBo {
+    CustomerDao customerDao= DaoFactory.getInstance().getDaoType(DaoType.CUSTOMER);
     @Override
     public boolean addCustomer(Customer customer) {
-        String SQL="INSERT INTO customer VALUES(?,?,?,?)";
-        try {
-            Connection connection = DBConnection.getInstance().getConnection();
-            PreparedStatement psTm = connection.prepareStatement(SQL);
-            psTm.setObject(1,customer.getId());
-            psTm.setObject(2,customer.getName());
-            psTm.setObject(3,customer.getAddress());
-            psTm.setObject(4,customer.getSalary());
-            return psTm.executeUpdate()>0;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        return customerDao.save(customer);
     }
 
     @Override
